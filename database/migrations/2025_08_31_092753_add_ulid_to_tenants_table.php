@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('tenant_id')->nullable()->constrained()->onDelete('cascade');
+        Schema::table('tenants', function (Blueprint $table) {
+            $table->ulid('ulid')->unique()->after('id');
         });
     }
 
@@ -21,9 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropForeign(['tenant_id']);
-            $table->dropColumn('tenant_id');
+        Schema::table('tenants', function (Blueprint $table) {
+            $table->dropColumn('ulid');
         });
     }
 };

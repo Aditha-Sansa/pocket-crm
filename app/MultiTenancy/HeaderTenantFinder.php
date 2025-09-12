@@ -17,7 +17,7 @@ class HeaderTenantFinder extends TenantFinder
             return null;
         }
 
-        $tenant = app(IsTenant::class)::where('uuid', $hederValue)->first();
+        $tenant = app(IsTenant::class)::where('ulid', $hederValue)->first();
 
         if (! $tenant) {
             return null;

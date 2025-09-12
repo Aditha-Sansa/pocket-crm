@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tenants', function (Blueprint $table) {
-            $table->uuid('uuid')->unique()->after('id');
+            $table->string('domain')->nullable()->change();
+            $table->string('database')->nullable()->change();
         });
     }
 
@@ -21,8 +22,5 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('tenants', function (Blueprint $table) {
-            $table->dropColumn('uuid');
-        });
     }
 };
